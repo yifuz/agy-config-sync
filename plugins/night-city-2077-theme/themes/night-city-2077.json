@@ -1,0 +1,62 @@
+{
+  "id": "night-city-2077",
+  "label": "Night City 2077",
+  "mode": "dark",
+  "seeds": {
+    "background": "#1F2024",
+    "foreground": "#E6E6E2",
+    "primary": "#F0C692",
+    "primaryForeground": "#1A1B1F",
+    "codeForeground": "#95E3CC",
+    "sidebar": "#18191D",
+    "card": "#282A30",
+    "homeGlow": "#F0C69224",
+    "border": "#E6E6E21F",
+    "cardBorder": "#F0C69233",
+    "link": "#EA85A3",
+    "success": "#9AD995",
+    "warning": "#F0C692",
+    "error": "#EC7B8A",
+    "sidebarStrong": "#131418",
+    "cardStrong": "#31333B",
+    "borderStrong": "#E6E6E238",
+    "cardBorderStrong": "#F0C69254"
+  },
+  "syntax": {
+    "comment": "#8E909A",
+    "punctuation": "#A6A8B2",
+    "property": "#9AD2DF",
+    "deleted": "#EC7B8A",
+    "inserted": "#9AD995",
+    "tag": "#EA85A3",
+    "constant": "#ECAC78",
+    "number": "#ECAC78",
+    "string": "#95E3CC",
+    "attrName": "#F0C692",
+    "builtin": "#C0A9EB",
+    "operator": "#D899AD",
+    "variable": "#E6E6E2",
+    "attrValue": "#95E3CC",
+    "keyword": "#EA85A3",
+    "function": "#F0C692",
+    "className": "#C0A9EB",
+    "regex": "#9AD995"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-night-city.webp",
+      "rendering": "auto",
+      "opacity": 0.85
+    },
+    "chat": {
+      "src": "assets/chat-ambient.svg",
+      "rendering": "auto",
+      "opacity": 0.86
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-hud.svg",
+      "rendering": "auto",
+      "opacity": 0.84
+    }
+  }
+}

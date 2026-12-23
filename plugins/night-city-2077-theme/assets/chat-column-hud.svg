@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 960" width="864" height="960" preserveAspectRatio="none" fill="none">
+  <style>
+    .pulse-la { animation: ncDown 8.5s linear infinite; }
+    .pulse-lb { animation: ncUp 11.5s linear infinite -3s; }
+    .pulse-ra { animation: ncUp 9.5s linear infinite -1.5s; }
+    .pulse-rb { animation: ncDown 13s linear infinite -5s; }
+    .eq-1 { animation: ncEq 2.8s ease-in-out infinite; }
+    .eq-2 { animation: ncEq 3.4s ease-in-out infinite -0.9s; }
+    .eq-3 { animation: ncEq 2.5s ease-in-out infinite -1.7s; }
+    .eq-4 { animation: ncEq 3.9s ease-in-out infinite -0.4s; }
+    @keyframes ncDown {
+      0% { transform: translateY(-190px); opacity: 0; }
+      10% { opacity: 0.92; }
+      88% { opacity: 0.8; }
+      100% { transform: translateY(1040px); opacity: 0; }
+    }
+    @keyframes ncUp {
+      0% { transform: translateY(1040px); opacity: 0; }
+      10% { opacity: 0.88; }
+      88% { opacity: 0.78; }
+      100% { transform: translateY(-190px); opacity: 0; }
+    }
+    @keyframes ncEq {
+      0%, 100% { opacity: 0.34; }
+      50% { opacity: 0.72; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <!-- Soft edge bevel glow framing the reading column (x=44..820 stays 100% transparent) -->
+    <linearGradient id="leftGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#95E3CC" stop-opacity="0.09" />
+      <stop offset="55%" stop-color="#282A30" stop-opacity="0.048" />
+      <stop offset="100%" stop-color="#1F2024" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rightGlow" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#F0C692" stop-opacity="0.085" />
+      <stop offset="55%" stop-color="#282A30" stop-opacity="0.045" />
+      <stop offset="100%" stop-color="#1F2024" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="gradAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0C692" stop-opacity="0" />
+      <stop offset="45%" stop-color="#F0C692" stop-opacity="0.82" />
+      <stop offset="80%" stop-color="#EA85A3" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#EA85A3" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="gradCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#95E3CC" stop-opacity="0" />
+      <stop offset="44%" stop-color="#95E3CC" stop-opacity="0.8" />
+      <stop offset="82%" stop-color="#EA85A3" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#EA85A3" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="gradRose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EA85A3" stop-opacity="0" />
+      <stop offset="48%" stop-color="#EA85A3" stop-opacity="0.72" />
+      <stop offset="84%" stop-color="#95E3CC" stop-opacity="0.44" />
+      <stop offset="100%" stop-color="#95E3CC" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Soft translucent bevel gutters -->
+  <rect x="0" y="0" width="38" height="960" fill="url(#leftGlow)" />
+  <rect x="826" y="0" width="38" height="960" fill="url(#rightGlow)" />
+
+  <!-- Top & bottom segmented horizon hairlines uniting left & right rails -->
+  <g stroke-width="1" vector-effect="non-scaling-stroke">
+    <line x1="40" y1="10" x2="824" y2="10" stroke="#95E3CC" stroke-opacity="0.28" stroke-dasharray="48 18 6 18" />
+    <line x1="40" y1="950" x2="824" y2="950" stroke="#F0C692" stroke-opacity="0.28" stroke-dasharray="42 20 8 20" />
+  </g>
+
+  <!-- Crisp chamfered Cyberdeck corner HUD brackets (all 4 corners) -->
+  <g stroke-linecap="square" vector-effect="non-scaling-stroke">
+    <!-- Top-left -->
+    <polyline points="8,76 8,22 22,8 84,8" stroke="#F0C692" stroke-opacity="0.65" stroke-width="2" />
+    <polyline points="15,62 15,25 26,15 62,15" stroke="#95E3CC" stroke-opacity="0.55" stroke-width="1.2" />
+    <!-- Top-right -->
+    <polyline points="856,76 856,22 842,8 780,8" stroke="#F0C692" stroke-opacity="0.65" stroke-width="2" />
+    <polyline points="849,62 849,25 838,15 802,15" stroke="#95E3CC" stroke-opacity="0.55" stroke-width="1.2" />
+    <!-- Bottom-left -->
+    <polyline points="8,884 8,938 22,952 84,952" stroke="#F0C692" stroke-opacity="0.65" stroke-width="2" />
+    <polyline points="15,898 15,935 26,945 62,945" stroke="#95E3CC" stroke-opacity="0.55" stroke-width="1.2" />
+    <!-- Bottom-right -->
+    <polyline points="856,884 856,938 842,952 780,952" stroke="#F0C692" stroke-opacity="0.65" stroke-width="2" />
+    <polyline points="849,898 849,935 838,945 802,945" stroke="#95E3CC" stroke-opacity="0.55" stroke-width="1.2" />
+  </g>
+
+  <!-- Visible triple-track vertical rails: Left (x=8, 15, 23) & Right (x=841, 849, 856) -->
+  <g vector-effect="non-scaling-stroke">
+    <!-- Left -->
+    <line x1="8" y1="80" x2="8" y2="880" stroke="#95E3CC" stroke-opacity="0.38" stroke-width="1.2" />
+    <line x1="15" y1="68" x2="15" y2="892" stroke="#F0C692" stroke-opacity="0.42" stroke-width="1.4" stroke-dasharray="2 14 8 14" />
+    <line x1="23" y1="100" x2="23" y2="860" stroke="#EA85A3" stroke-opacity="0.26" stroke-width="1" stroke-dasharray="28 36" />
+    <!-- Right -->
+    <line x1="856" y1="80" x2="856" y2="880" stroke="#95E3CC" stroke-opacity="0.38" stroke-width="1.2" />
+    <line x1="849" y1="68" x2="849" y2="892" stroke="#F0C692" stroke-opacity="0.42" stroke-width="1.4" stroke-dasharray="8 14 2 14" />
+    <line x1="841" y1="100" x2="841" y2="860" stroke="#EA85A3" stroke-opacity="0.26" stroke-width="1" stroke-dasharray="28 36" />
+  </g>
+
+  <!-- Horizontal step notches & solder node dots along gutters -->
+  <g stroke-width="1.2" vector-effect="non-scaling-stroke">
+    <line x1="8" y1="180" x2="28" y2="180" stroke="#95E3CC" stroke-opacity="0.42" />
+    <line x1="8" y1="480" x2="32" y2="480" stroke="#F0C692" stroke-opacity="0.52" />
+    <line x1="8" y1="780" x2="28" y2="780" stroke="#EA85A3" stroke-opacity="0.4" />
+    <line x1="836" y1="180" x2="856" y2="180" stroke="#EA85A3" stroke-opacity="0.4" />
+    <line x1="832" y1="480" x2="856" y2="480" stroke="#F0C692" stroke-opacity="0.52" />
+    <line x1="836" y1="780" x2="856" y2="780" stroke="#95E3CC" stroke-opacity="0.42" />
+  </g>
+
+  <!-- Animated telemetry equalizer bar clusters inside left & right gutters -->
+  <g>
+    <!-- Left upper (x=18..34, y=240) -->
+    <rect class="eq-1" x="18" y="240" width="14" height="3" fill="#F0C692" />
+    <rect class="eq-2" x="18" y="248" width="10" height="3" fill="#95E3CC" />
+    <rect class="eq-3" x="18" y="256" width="16" height="3" fill="#EA85A3" />
+    <rect class="eq-4" x="18" y="264" width="8" height="3" fill="#9AD995" />
+    <rect class="eq-2" x="18" y="272" width="13" height="3" fill="#95E3CC" />
+    <!-- Left lower (x=18..34, y=680) -->
+    <rect class="eq-3" x="18" y="680" width="16" height="3" fill="#95E3CC" />
+    <rect class="eq-1" x="18" y="688" width="11" height="3" fill="#F0C692" />
+    <rect class="eq-4" x="18" y="696" width="14" height="3" fill="#EA85A3" />
+    <rect class="eq-2" x="18" y="704" width="9" height="3" fill="#9AD995" />
+    <rect class="eq-1" x="18" y="712" width="15" height="3" fill="#F0C692" />
+
+    <!-- Right upper (x=830..846, y=280) -->
+    <rect class="eq-2" x="832" y="280" width="14" height="3" fill="#95E3CC" />
+    <rect class="eq-4" x="836" y="288" width="10" height="3" fill="#EA85A3" />
+    <rect class="eq-1" x="830" y="296" width="16" height="3" fill="#F0C692" />
+    <rect class="eq-3" x="838" y="304" width="8" height="3" fill="#9AD995" />
+    <rect class="eq-2" x="834" y="312" width="12" height="3" fill="#95E3CC" />
+    <!-- Right lower (x=830..846, y=640) -->
+    <rect class="eq-4" x="830" y="640" width="16" height="3" fill="#EA85A3" />
+    <rect class="eq-2" x="834" y="648" width="12" height="3" fill="#F0C692" />
+    <rect class="eq-1" x="832" y="656" width="14" height="3" fill="#95E3CC" />
+    <rect class="eq-3" x="837" y="664" width="9" height="3" fill="#9AD995" />
+    <rect class="eq-4" x="831" y="672" width="15" height="3" fill="#F0C692" />
+  </g>
+
+  <!-- Clearly visible animated data-light pulses travelling along left & right rails -->
+  <g vector-effect="non-scaling-stroke">
+    <line class="pulse-la" x1="8" y1="0" x2="8" y2="148" stroke="url(#gradAmber)" stroke-width="2.6" />
+    <line class="pulse-lb" x1="23" y1="0" x2="23" y2="128" stroke="url(#gradCyan)" stroke-width="1.8" />
+    <line class="pulse-ra" x1="856" y1="0" x2="856" y2="156" stroke="url(#gradCyan)" stroke-width="2.6" />
+    <line class="pulse-rb" x1="841" y1="0" x2="841" y2="132" stroke="url(#gradRose)" stroke-width="1.8" />
+  </g>
+</svg>

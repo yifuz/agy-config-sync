@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+  <style>
+    .breath-a { animation: ncBreathA 12s ease-in-out infinite; }
+    .breath-b { animation: ncBreathB 15s ease-in-out infinite; }
+    .pkt-cyan {
+      stroke-dasharray: 56 260;
+      animation: ncFlowFwd 8.5s linear infinite;
+    }
+    .pkt-amber {
+      stroke-dasharray: 46 280;
+      animation: ncFlowRev 10.5s linear infinite 1.8s;
+    }
+    .pkt-rose {
+      stroke-dasharray: 42 250;
+      animation: ncFlowFwd 9.5s linear infinite 3.1s;
+    }
+    .pkt-teal {
+      stroke-dasharray: 62 300;
+      animation: ncFlowRev 12s linear infinite 0.7s;
+    }
+    .via-a { animation: ncVia 4.2s ease-in-out infinite; }
+    .via-b { animation: ncVia 5.6s ease-in-out infinite 1.7s; }
+    .radar-ur {
+      transform-origin: 860px 140px;
+      animation: ncSpinCW 48s linear infinite;
+    }
+    .radar-bl {
+      transform-origin: 140px 860px;
+      animation: ncSpinCCW 56s linear infinite;
+    }
+    .rain-a { animation: ncRainFall 9s linear infinite; }
+    .rain-b { animation: ncRainFall 12s linear infinite -4.5s; }
+    @keyframes ncBreathA {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+    @keyframes ncBreathB {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    @keyframes ncFlowFwd {
+      from { stroke-dashoffset: 316; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes ncFlowRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 362; }
+    }
+    @keyframes ncVia {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes ncSpinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes ncSpinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes ncRainFall {
+      from { transform: translate(0px, -1000px); }
+      to { transform: translate(-90px, 1000px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <!-- Hexagonal blueprint matrix -->
+    <pattern id="hexMatrix" width="52" height="90" patternUnits="userSpaceOnUse">
+      <path d="M26 0 L52 15 L52 45 L26 60 L0 45 L0 15 Z M26 60 L26 90 M52 45 L78 60 M0 45 L-26 60" stroke="#95E3CC" stroke-width="0.75" stroke-opacity="0.22" />
+      <circle cx="26" cy="30" r="1.2" fill="#F0C692" fill-opacity="0.22" />
+    </pattern>
+
+    <!-- Tactical crosshair blueprint grid -->
+    <pattern id="tacGrid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0 H0 V100" stroke="#9A9CA6" stroke-width="0.6" stroke-opacity="0.16" />
+      <path d="M46 50 H54 M50 46 V54" stroke="#EA85A3" stroke-width="0.9" stroke-opacity="0.26" />
+    </pattern>
+
+    <!-- Center-calming mask: 0.42 in center (visible ~0.065), full brightness on edges -->
+    <radialGradient id="edgeReveal" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.62" />
+      <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+    </radialGradient>
+    <mask id="gridMask">
+      <rect x="0" y="0" width="1000" height="1000" fill="url(#edgeReveal)" />
+    </mask>
+
+    <!-- Diagonal warning chevron accent -->
+    <pattern id="chevrons" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#F0C692" stroke-width="4" stroke-opacity="0.18" />
+    </pattern>
+
+    <!-- Atmospheric low-glare corner glows -->
+    <radialGradient id="glowRose" cx="92%" cy="10%" r="54%">
+      <stop offset="0%" stop-color="#D87A96" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#D87A96" stop-opacity="0.055" />
+      <stop offset="100%" stop-color="#1F2024" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="8%" cy="90%" r="56%">
+      <stop offset="0%" stop-color="#95E3CC" stop-opacity="0.14" />
+      <stop offset="52%" stop-color="#95E3CC" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#1F2024" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="10%" cy="12%" r="42%">
+      <stop offset="0%" stop-color="#F0C692" stop-opacity="0.09" />
+      <stop offset="60%" stop-color="#F0C692" stop-opacity="0.025" />
+      <stop offset="100%" stop-color="#1F2024" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Deep slate-navy base -->
+  <rect x="0" y="0" width="1000" height="1000" fill="#1F2024" />
+
+  <!-- Breathing atmospheric corner blooms -->
+  <rect class="breath-a" x="0" y="0" width="1000" height="1000" fill="url(#glowRose)" />
+  <rect class="breath-b" x="0" y="0" width="1000" height="1000" fill="url(#glowCyan)" />
+  <rect x="0" y="0" width="1000" height="1000" fill="url(#glowAmber)" />
+
+  <!-- Crop-safe blueprint hex & crosshair matrix -->
+  <g mask="url(#gridMask)">
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#hexMatrix)" opacity="0.68" />
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#tacGrid)" opacity="0.72" />
+  </g>
+
+  <!-- Subtle falling diagonal cyber-rain streaks -->
+  <g stroke-linecap="round">
+    <g class="rain-a" opacity="0.21">
+      <line x1="120" y1="60" x2="112" y2="128" stroke="#95E3CC" stroke-width="1.2" />
+      <line x1="280" y1="220" x2="270" y2="305" stroke="#AEE8D6" stroke-width="1" />
+      <line x1="460" y1="80" x2="452" y2="148" stroke="#F0C692" stroke-width="1" />
+      <line x1="650" y1="310" x2="640" y2="390" stroke="#95E3CC" stroke-width="1.2" />
+      <line x1="810" y1="140" x2="800" y2="225" stroke="#EA85A3" stroke-width="1" />
+      <line x1="930" y1="420" x2="922" y2="495" stroke="#95E3CC" stroke-width="1.1" />
+      <line x1="190" y1="620" x2="180" y2="705" stroke="#95E3CC" stroke-width="1" />
+      <line x1="540" y1="680" x2="532" y2="755" stroke="#AEE8D6" stroke-width="1" />
+      <line x1="770" y1="760" x2="760" y2="850" stroke="#F0C692" stroke-width="1.1" />
+    </g>
+    <g class="rain-b" opacity="0.18">
+      <line x1="90" y1="360" x2="81" y2="438" stroke="#EA85A3" stroke-width="1" />
+      <line x1="350" y1="510" x2="342" y2="585" stroke="#95E3CC" stroke-width="1.1" />
+      <line x1="590" y1="170" x2="582" y2="245" stroke="#F0C692" stroke-width="1" />
+      <line x1="720" y1="540" x2="710" y2="625" stroke="#95E3CC" stroke-width="1.2" />
+      <line x1="875" y1="290" x2="866" y2="375" stroke="#AEE8D6" stroke-width="1" />
+      <line x1="250" y1="840" x2="240" y2="925" stroke="#F0C692" stroke-width="1" />
+      <line x1="490" y1="860" x2="482" y2="932" stroke="#95E3CC" stroke-width="1" />
+      <line x1="900" y1="720" x2="890" y2="808" stroke="#EA85A3" stroke-width="1.1" />
+    </g>
+  </g>
+
+  <!-- Crop-safe rotating radar reticle arcs (upper-right & lower-left) -->
+  <g opacity="0.46">
+    <g class="radar-ur">
+      <circle cx="860" cy="140" r="106" stroke="#95E3CC" stroke-width="1.1" stroke-opacity="0.42" stroke-dasharray="18 12 4 12" />
+      <circle cx="860" cy="140" r="80" stroke="#EA85A3" stroke-width="1.2" stroke-opacity="0.34" stroke-dasharray="36 22" />
+      <circle cx="860" cy="140" r="54" stroke="#F0C692" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="6 10" />
+    </g>
+    <g class="radar-bl">
+      <circle cx="140" cy="860" r="112" stroke="#95E3CC" stroke-width="1.1" stroke-opacity="0.38" stroke-dasharray="22 14" />
+      <circle cx="140" cy="860" r="84" stroke="#F0C692" stroke-width="1.2" stroke-opacity="0.34" stroke-dasharray="42 18 5 18" />
+      <circle cx="140" cy="860" r="56" stroke="#EA85A3" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="5 9" />
+    </g>
+  </g>
+
+  <!-- Corner chevron hazard trim -->
+  <polygon points="0,0 175,0 140,22 0,22" fill="url(#chevrons)" />
+  <polygon points="1000,1000 825,1000 860,978 1000,978" fill="url(#chevrons)" />
+
+  <!-- TOP PCB CIRCUIT BUS (y=16..150, x=80..920 — crop-safe on narrow & wide panes) -->
+  <g stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M80 42 H256 L296 82 H488 L528 42 H738 L782 86 H920" stroke="#95E3CC" stroke-width="1.5" stroke-opacity="0.24" />
+    <path d="M80 62 H234 L276 104 H410 L446 140 H616 L660 96 H920" stroke="#F0C692" stroke-width="1.3" stroke-opacity="0.22" />
+    <path d="M140 16 V42 L176 78 H344 L388 122 H554 L592 84 H712" stroke="#EA85A3" stroke-width="1.3" stroke-opacity="0.22" />
+    <path d="M80 120 H196 L232 150 H322" stroke="#95E3CC" stroke-width="1.1" stroke-opacity="0.18" />
+
+    <!-- Animated signal packets on top bus -->
+    <path class="pkt-cyan" d="M80 42 H256 L296 82 H488 L528 42 H738 L782 86 H920" stroke="#95E3CC" stroke-width="2" stroke-opacity="0.52" />
+    <path class="pkt-amber" d="M80 62 H234 L276 104 H410 L446 140 H616 L660 96 H920" stroke="#F0C692" stroke-width="1.8" stroke-opacity="0.48" />
+
+    <!-- Top-left micro-IC chip -->
+    <g transform="translate(106,66)">
+      <polygon points="8,0 64,0 72,8 72,46 64,54 8,54 0,46 0,8" fill="#282A30" fill-opacity="0.68" stroke="#95E3CC" stroke-opacity="0.34" stroke-width="1.2" />
+      <rect x="12" y="12" width="48" height="30" stroke="#F0C692" stroke-opacity="0.26" stroke-width="1" />
+      <rect x="19" y="19" width="18" height="4" fill="#95E3CC" fill-opacity="0.38" />
+      <rect x="19" y="27" width="32" height="3" fill="#EA85A3" fill-opacity="0.34" />
+      <rect x="19" y="34" width="24" height="3" fill="#F0C692" fill-opacity="0.38" />
+      <path d="M16 -7 V0 M28 -7 V0 M40 -7 V0 M52 -7 V0 M16 54 V61 M28 54 V61 M40 54 V61 M52 54 V61" stroke="#95E3CC" stroke-opacity="0.32" stroke-width="2" />
+    </g>
+
+    <!-- Top vias -->
+    <circle cx="488" cy="82" r="4.5" fill="#1F2024" stroke="#95E3CC" stroke-opacity="0.45" stroke-width="1.3" />
+    <circle class="via-a" cx="488" cy="82" r="2" fill="#95E3CC" />
+    <circle cx="712" cy="84" r="4.2" fill="#1F2024" stroke="#EA85A3" stroke-opacity="0.45" stroke-width="1.3" />
+    <circle class="via-b" cx="712" cy="84" r="1.9" fill="#EA85A3" />
+    <circle cx="322" cy="150" r="3.8" fill="#1F2024" stroke="#F0C692" stroke-opacity="0.42" stroke-width="1.2" />
+  </g>
+
+  <!-- BOTTOM PCB CIRCUIT BUS (y=850..984, x=80..920 — crop-safe on narrow & wide panes) -->
+  <g stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M80 914 H222 L268 868 H448 L488 908 H676 L722 862 H920" stroke="#EA85A3" stroke-width="1.5" stroke-opacity="0.24" />
+    <path d="M80 946 H312 L354 904 H546 L592 950 H778 L818 910 H920" stroke="#95E3CC" stroke-width="1.4" stroke-opacity="0.24" />
+    <path d="M250 984 V942 L292 900 H412 L456 856 H618 L662 900" stroke="#F0C692" stroke-width="1.3" stroke-opacity="0.2" />
+
+    <!-- Animated signal packets on bottom bus -->
+    <path class="pkt-rose" d="M80 914 H222 L268 868 H448 L488 908 H676 L722 862 H920" stroke="#EA85A3" stroke-width="2" stroke-opacity="0.48" />
+    <path class="pkt-teal" d="M80 946 H312 L354 904 H546 L592 950 H778 L818 910 H920" stroke="#95E3CC" stroke-width="2" stroke-opacity="0.52" />
+
+    <!-- Bottom-right micro-IC chip -->
+    <g transform="translate(816,878)">
+      <polygon points="8,0 64,0 72,8 72,46 64,54 8,54 0,46 0,8" fill="#282A30" fill-opacity="0.68" stroke="#F0C692" stroke-opacity="0.34" stroke-width="1.2" />
+      <rect x="12" y="12" width="48" height="30" stroke="#95E3CC" stroke-opacity="0.26" stroke-width="1" />
+      <rect x="19" y="19" width="28" height="4" fill="#F0C692" fill-opacity="0.38" />
+      <rect x="19" y="27" width="18" height="3" fill="#95E3CC" fill-opacity="0.36" />
+      <rect x="19" y="34" width="32" height="3" fill="#EA85A3" fill-opacity="0.34" />
+      <path d="M16 -7 V0 M28 -7 V0 M40 -7 V0 M52 -7 V0 M16 54 V61 M28 54 V61 M40 54 V61 M52 54 V61" stroke="#F0C692" stroke-opacity="0.32" stroke-width="2" />
+    </g>
+
+    <!-- Bottom vias -->
+    <circle cx="268" cy="868" r="4.5" fill="#1F2024" stroke="#F0C692" stroke-opacity="0.45" stroke-width="1.3" />
+    <circle class="via-b" cx="268" cy="868" r="2" fill="#F0C692" />
+    <circle cx="662" cy="900" r="4.2" fill="#1F2024" stroke="#95E3CC" stroke-opacity="0.45" stroke-width="1.3" />
+    <circle class="via-a" cx="662" cy="900" r="1.9" fill="#9AD995" />
+    <circle cx="488" cy="908" r="4" fill="#1F2024" stroke="#EA85A3" stroke-opacity="0.42" stroke-width="1.2" />
+  </g>
+</svg>
