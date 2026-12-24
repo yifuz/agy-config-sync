@@ -112,6 +112,11 @@
       <stop offset="60%" stop-color="#F0C692" stop-opacity="0.025" />
       <stop offset="100%" stop-color="#1F2024" stop-opacity="0" />
     </radialGradient>
+    <linearGradient id="leftSidebarGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F0C692" stop-opacity="0.14" />
+      <stop offset="35%" stop-color="#F0C692" stop-opacity="0.045" />
+      <stop offset="100%" stop-color="#1F2024" stop-opacity="0" />
+    </linearGradient>
   </defs>
 
   <!-- Deep slate-navy base -->
@@ -121,6 +126,10 @@
   <rect class="breath-a" x="0" y="0" width="1000" height="1000" fill="url(#glowRose)" />
   <rect class="breath-b" x="0" y="0" width="1000" height="1000" fill="url(#glowCyan)" />
   <rect x="0" y="0" width="1000" height="1000" fill="url(#glowAmber)" />
+
+  <!-- Warm amber sidebar backlight & console seam highlight -->
+  <rect class="breath-a" x="0" y="0" width="76" height="1000" fill="url(#leftSidebarGlow)" />
+  <line x1="1" y1="0" x2="1" y2="1000" stroke="#F0C692" stroke-opacity="0.32" stroke-width="1.5" />
 
   <!-- Crop-safe blueprint hex & crosshair matrix -->
   <g mask="url(#gridMask)">

@@ -8,18 +8,18 @@
     "primary": "#F0C692",
     "primaryForeground": "#1A1B1F",
     "codeForeground": "#95E3CC",
-    "sidebar": "#18191D",
+    "sidebar": "#15161A",
     "card": "#282A30",
-    "homeGlow": "#F0C69224",
-    "border": "#E6E6E21F",
+    "homeGlow": "#F0C69230",
+    "border": "#F0C6923D",
     "cardBorder": "#F0C69233",
     "link": "#EA85A3",
     "success": "#9AD995",
     "warning": "#F0C692",
     "error": "#EC7B8A",
-    "sidebarStrong": "#131418",
+    "sidebarStrong": "#111216",
     "cardStrong": "#31333B",
-    "borderStrong": "#E6E6E238",
+    "borderStrong": "#F0C6925C",
     "cardBorderStrong": "#F0C69254"
   },
   "syntax": {
@@ -46,7 +46,7 @@
     "home": {
       "src": "assets/home-night-city.webp",
       "rendering": "auto",
-      "opacity": 0.85
+      "opacity": 0.9
     },
     "chat": {
       "src": "assets/chat-ambient.svg",
